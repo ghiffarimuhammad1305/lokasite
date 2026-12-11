@@ -1,12 +1,15 @@
 (() => {
   "use strict";
 
-  const CONFIG = {
-    mode: "link",
-    donateUrl: "https://saweria.co/username-anda",
-    qrisImage: "qris.png",
-    apiEndpoint: "/api/traktir"
-  };
+  const CONFIG = Object.assign(
+    {
+      mode: "api",
+      apiUrl: "/api/traktir",
+      donateUrl: "https://saweria.co/username-anda",
+      qrisImage: "qris.png"
+    },
+    typeof window !== "undefined" && window.TK_CONFIG ? window.TK_CONFIG : {}
+  );
 
   const MIN_AMOUNT = 1000;
   const MAX_AMOUNT = 10000000;
@@ -188,7 +191,8 @@
         submitBtn.textContent = "Membuat tautan QRIS\u2026";
 
         try {
-          const resp = await fetch(CONFIG.apiEndpoint, {
+          const endpoint = CONFIG.apiUrl || CONFIG.apiEndpoint || "/api/traktir";
+          const resp = await fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ amount: nominalAktif })

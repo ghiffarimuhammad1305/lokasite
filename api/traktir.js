@@ -61,10 +61,15 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    const raw = await upstreamResp.json();
-    const sumber = raw && typeof raw.data === "object" && raw.data !== null ? raw.data : raw;
-    const paymentLinkUrl = sumber && typeof sumber.payment_link_url === "string" ? sumber.payment_link_url : "";
-    const paymentCode = sumber && typeof sumber.payment_code === "string" ? sumber.payment_code : "";
+    const data = await upstreamResp.json();
+    const paymentLinkUrl =
+      (data && typeof data.payment_link_url === "string" && data.payment_link_url) ||
+      (data && data.data && typeof data.data.payment_link_url === "string" && data.data.payment_link_url) ||
+      "";
+    const paymentCode =
+      (data && typeof data.payment_code === "string" && data.payment_code) ||
+      (data && data.data && typeof data.data.payment_code === "string" && data.data.payment_code) ||
+      "";
 
     if (!paymentLinkUrl) {
       return res.status(502).json({

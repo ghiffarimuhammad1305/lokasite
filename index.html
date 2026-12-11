@@ -662,10 +662,19 @@ v_analitik_wilayah (VIEW terhitung: kepadatan_jiwa_per_km2, pertumbuhan_pengelua
         </div>
 
         <p class="tk-note">
-          Minimal Rp1.000. Bayar dengan aplikasi bank atau e-wallet apa pun lewat QRIS. Kami tidak meminta data pribadi. Traktiran bersifat sukarela dan tidak dapat dikembalikan.
+          Minimal Rp1.000. Bayar dengan aplikasi bank atau e-wallet apa pun lewat QRIS. Pembayaran diproses SumoPod; kami tidak meminta data pribadi. Traktiran bersifat sukarela dan tidak dapat dikembalikan.
         </p>
       </form>
     </div>
   </div>
+
+  <script>
+    window.TK_CONFIG = {
+      mode: "api",
+      apiUrl: "/api/traktir",
+      donateUrl: "https://saweria.co/username-anda",
+      qrisImage: "qris.png"
+    };
+  </script>
 </body>
 </html>
