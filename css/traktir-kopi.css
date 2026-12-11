@@ -1,0 +1,372 @@
+.tk-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: calc(100vw - 1.7rem);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease;
+}
+
+.tk-fab:focus-visible {
+  outline: 3px solid #2d5da9;
+  outline-offset: 5px;
+  border-radius: 999px;
+}
+
+.tk-fab-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.62rem 1rem;
+  background-color: #ebba2f;
+  color: #111111;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 3px solid #111111;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #111111;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.tk-fab-badge {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f4ebd0;
+  border: 3px solid #111111;
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 #111111;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.tk-fab-svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.tk-fab:hover .tk-fab-label,
+.tk-fab:hover .tk-fab-badge {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.tk-fab:active .tk-fab-label,
+.tk-fab:active .tk-fab-badge {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #111111;
+}
+
+@media (max-width: 520px) {
+  .tk-fab {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    gap: 0.42rem;
+  }
+
+  .tk-fab-label {
+    padding: 0.52rem 0.78rem;
+    font-size: 0.78rem;
+    box-shadow: 3px 3px 0 #111111;
+  }
+
+  .tk-fab-badge {
+    width: 48px;
+    height: 48px;
+    box-shadow: 3px 3px 0 #111111;
+  }
+
+  .tk-fab-svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.tk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(17, 17, 17, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+.tk-overlay[hidden] {
+  display: none !important;
+}
+
+.tk-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.45rem 1.5rem 1.4rem;
+  background-color: #ffffff;
+  color: #111111;
+  color-scheme: light;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-align: left;
+}
+
+.tk-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.tk-brand {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #595855;
+}
+
+.tk-close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -0.45rem -0.5rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #111111;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.tk-close:hover {
+  background-color: #f1f0ec;
+}
+
+.tk-close:focus-visible {
+  outline: 3px solid #2d5da9;
+  outline-offset: 2px;
+}
+
+.tk-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #111111;
+}
+
+.tk-desc {
+  margin: 0 0 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3d3c3a;
+}
+
+.tk-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.tk-preset-btn {
+  min-height: 46px;
+  min-width: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid #d5d3cc;
+  border-radius: 11px;
+  background-color: #ffffff;
+  color: #111111;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.tk-preset-btn:hover {
+  border-color: #141413;
+  background-color: #f8f7f4;
+}
+
+.tk-preset-btn.is-active {
+  border-color: #141413;
+  background-color: #141413;
+  color: #ffffff;
+}
+
+.tk-preset-btn:focus-visible {
+  outline: 3px solid #2d5da9;
+  outline-offset: 2px;
+}
+
+.tk-field-group {
+  margin-bottom: 0.95rem;
+}
+
+.tk-field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #2b2a28;
+}
+
+.tk-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  background-color: #f1f0ec;
+  border: 1.5px solid transparent;
+  border-radius: 11px;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.tk-input-wrap:focus-within {
+  border-color: #141413;
+  background-color: #ffffff;
+}
+
+.tk-prefix {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #4a4946;
+  user-select: none;
+}
+
+.tk-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  color: #111111;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-input::placeholder {
+  color: #6e6c67;
+  font-weight: 500;
+}
+
+.tk-input:focus {
+  outline: none;
+}
+
+.tk-error {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #b32d1b;
+}
+
+.tk-error[hidden] {
+  display: none !important;
+}
+
+.tk-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 12px;
+  background-color: #141413;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.tk-submit-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.tk-submit-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.tk-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.tk-submit-btn:focus-visible {
+  outline: 3px solid #2d5da9;
+  outline-offset: 2px;
+}
+
+.tk-qris-box {
+  margin-top: 1rem;
+  padding: 0.95rem;
+  background-color: #f8f7f4;
+  border: 1.5px solid #e2dfd7;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.tk-qris-box[hidden] {
+  display: none !important;
+}
+
+.tk-qris-img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto 0.65rem;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.tk-qris-guide {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #2b2a28;
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: #595855;
+}

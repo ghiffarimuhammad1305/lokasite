@@ -8,8 +8,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171614'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='800' text-anchor='middle' fill='%23F2EFE9'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/traktir-kopi.css">
   <script src="vendor/leaflet/leaflet.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/traktir-kopi.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
@@ -586,5 +588,84 @@ v_analitik_wilayah (VIEW terhitung: kepadatan_jiwa_per_km2, pertumbuhan_pengelua
       </div>
     </div>
   </footer>
+
+  <button
+    type="button"
+    id="tk-open-btn"
+    class="tk-fab"
+    aria-haspopup="dialog"
+    aria-controls="tk-overlay"
+    aria-expanded="false"
+  >
+    <span class="tk-fab-label">TRAKTIR KOPI</span>
+    <span class="tk-fab-badge" aria-hidden="true">
+      <svg class="tk-fab-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="17.5" cy="10.5" r="3.6" fill="#ebba2f" stroke="#111111" stroke-width="2.2"></circle>
+        <polygon points="25.5,14 29.8,6.8 34.1,14" fill="#111111"></polygon>
+        <path d="M 31.5 20.5 C 40 20.5 40 30.5 31.5 30.5" stroke="#111111" stroke-width="5.8" stroke-linecap="round"></path>
+        <path d="M 31.5 20.5 C 40 20.5 40 30.5 31.5 30.5" stroke="#2d5da9" stroke-width="3.2" stroke-linecap="round"></path>
+        <path d="M 11.5 17.5 H 32.5 V 26.5 C 32.5 32.2 28 35 22 35 C 16 35 11.5 32.2 11.5 26.5 Z" fill="#d33b22" stroke="#111111" stroke-width="2.4" stroke-linejoin="round"></path>
+        <rect x="8.5" y="37" width="27" height="4.2" rx="1.2" fill="#2d5da9" stroke="#111111" stroke-width="2.2"></rect>
+      </svg>
+    </span>
+  </button>
+
+  <div id="tk-overlay" class="tk-overlay" hidden>
+    <div
+      id="tk-modal"
+      class="tk-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tk-modal-title"
+    >
+      <div class="tk-modal-top">
+        <span class="tk-brand">LokaSite</span>
+        <button type="button" id="tk-close-btn" class="tk-close" aria-label="Tutup modal Traktir kopi">&times;</button>
+      </div>
+
+      <h2 id="tk-modal-title" class="tk-title">Traktir kopi &#9749;</h2>
+      <p class="tk-desc">
+        Semua produk LokaSite dibuat dan dirawat secara mandiri. Bila ada yang bermanfaat, traktiran Anda membantu biaya server dan pengembangan.
+      </p>
+
+      <form id="tk-form" novalidate>
+        <div class="tk-preset-grid" role="group" aria-label="Pilihan nominal traktiran">
+          <button type="button" class="tk-preset-btn" data-amount="10000" aria-pressed="false">Rp10.000</button>
+          <button type="button" class="tk-preset-btn is-active" data-amount="25000" aria-pressed="true">Rp25.000</button>
+          <button type="button" class="tk-preset-btn" data-amount="50000" aria-pressed="false">Rp50.000</button>
+          <button type="button" class="tk-preset-btn" data-amount="100000" aria-pressed="false">Rp100.000</button>
+        </div>
+
+        <div class="tk-field-group">
+          <label for="tk-custom-amount" class="tk-field-label">Atau isi nominal sendiri</label>
+          <div class="tk-input-wrap">
+            <span class="tk-prefix" aria-hidden="true">Rp</span>
+            <input
+              type="text"
+              id="tk-custom-amount"
+              class="tk-input"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="contoh 15.000"
+              value="25.000"
+              aria-describedby="tk-error"
+            >
+          </div>
+          <p id="tk-error" class="tk-error" role="alert" hidden></p>
+        </div>
+
+        <button type="submit" id="tk-submit-btn" class="tk-submit-btn">Traktir lewat QRIS</button>
+
+        <div id="tk-qris-box" class="tk-qris-box" hidden>
+          <img id="tk-qris-img" class="tk-qris-img" alt="Kode QRIS untuk traktiran LokaSite">
+          <p id="tk-qris-guide" class="tk-qris-guide"></p>
+        </div>
+
+        <p class="tk-note">
+          Minimal Rp1.000. Bayar dengan aplikasi bank atau e-wallet apa pun lewat QRIS. Kami tidak meminta data pribadi. Traktiran bersifat sukarela dan tidak dapat dikembalikan.
+        </p>
+      </form>
+    </div>
+  </div>
 </body>
 </html>
