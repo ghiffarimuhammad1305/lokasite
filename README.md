@@ -4,7 +4,10 @@
 **Tugas Proyek: Sistem Database Empat Jenis Analitik**
 
 Banyak pelaku UMKM makanan-minuman (F&B) serta pengelola waralaba gagal saat membuka cabang baru karena memilih kota atau kabupaten hanya berdasarkan intuisi keramaian sesaat. LokaSite mengubah indikator makro resmi tingkat kabupaten/kota di Provinsi Jawa Tengah (35 wilayah administratif: 29 kabupaten dan 6 kota) menjadi sistem pendukung keputusan ekspansi dari pemetaan pasar hingga simulasi plafon biaya sewa tahunan yang aman.
-
+Anggota Kelompok
+- Lufthansa Daffa Gilbran (12010223140054)
+- Ghiffari Muhammad (12010223140015)
+- Muhammad Indra (12010223140067)
 ---
 
 ## 1. Paket Dasar & Keputusan Bisnis Utama (Tugas Kecil 1)
