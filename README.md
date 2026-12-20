@@ -16,7 +16,7 @@ Banyak pelaku UMKM makanan-minuman (F&B) serta pengelola waralaba gagal saat mem
 ### Masalah Bisnis yang Diselesaikan
 Pembukaan gerai baru mengikat modal tetap terbesar pada sewa ruko tahunan dan gaji karyawan bulanan yang wajib mengikuti Upah Minimum Kabupaten/Kota (UMK). Wilayah dengan UMK tinggi belum tentu menghasilkan margin bersih tertinggi apabila kepadatan konsumen dan daya beli riil per kapita tidak sebanding dengan lonjakan biaya operasional.
 
-### Keputusan yang Didukung Sistem
+### Keputusan yang Didukung oleh Sistem
 1. **Seleksi Wilayah Ekspansi**: Memilih 3 kabupaten/kota paling layak di Jawa Tengah sesuai struktur harga produk, jumlah staf operasional, dan anggaran sewa tahunan UMKM.
 2. **Penetapan Plafon Negosiasi Sewa**: Menentukan **batas maksimal biaya sewa tahunan yang aman** di tiap wilayah agar target margin bersih tetap terjaga setelah membayar HPP, biaya operasional, dan gaji staf sesuai UMK 2025 resmi.
 3. **Penjadwalan Kas & Persediaan Musiman**: Mengantisipasi puncak permintaan tahunan pada periode Ramadan, arus mudik Idulfitri, dan libur akhir tahun berdasarkan pola triwulanan sektor makan-minum.
